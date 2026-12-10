@@ -8,7 +8,7 @@ export const SHOP_INFO = {
   email: "nanumobilerepairing@gmail.com",
   instagramUrl: "https://www.instagram.com/nanu_mobile_repairing/",
   instagramHandle: "@nanu_mobile_repairing",
-  mapsUrl: "https://share.google/OaA2k565ipGaid1M7",
+  mapsUrl: "https://maps.app.goo.gl/BNeHvCUpd4PBkbok6",
   hours: [
     { day: "Monday – Sunday (Daily)", time: "10:30 AM – 9:30 PM" },
   ],

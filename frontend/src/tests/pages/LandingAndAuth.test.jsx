@@ -26,6 +26,8 @@ describe("Landing page & ProtectedRoute", () => {
     expect(screen.getAllByText(/nanumobilerepairing@gmail\.com/i).length).toBeGreaterThan(0);
     const instaLinks = screen.getAllByRole("link", { name: /Instagram/i });
     expect(instaLinks[0]).toHaveAttribute("href", "https://www.instagram.com/nanu_mobile_repairing/");
+    const mapsLink = screen.getByRole("link", { name: /Open in Google Maps/i });
+    expect(mapsLink).toHaveAttribute("href", "https://maps.app.goo.gl/BNeHvCUpd4PBkbok6");
     expect(screen.queryByText(/Balance Due/i)).not.toBeInTheDocument();
   });
 
