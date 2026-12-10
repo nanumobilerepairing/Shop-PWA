@@ -122,7 +122,7 @@ export function ServiceSelector({ services = [], onChange, error }) {
               label="Price (₹)"
               type="number"
               min="0"
-              step="0.01"
+              step="any"
               value={line.unit_price}
               onChange={(e) => handleUpdateLine(idx, "unit_price", e.target.value)}
             />

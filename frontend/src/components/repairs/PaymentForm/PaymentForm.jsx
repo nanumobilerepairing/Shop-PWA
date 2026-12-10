@@ -16,7 +16,7 @@ export function PaymentForm({
       label={isInlineAdvance ? "Paid Amount (₹)" : "Amount (₹)"}
       type="number"
       min="0"
-      step="0.01"
+      step="any"
       required={!isInlineAdvance}
       value={values.amount}
       onChange={(e) => onChangeField("amount", e.target.value)}

@@ -399,7 +399,7 @@ export function NewRepairPage() {
                 label="Total Amount (₹)"
                 type="number"
                 min="0"
-                step="0.01"
+                step="any"
                 value={totalAmountInput}
                 onChange={(e) => {
                   setTotalManuallyEdited(true);
@@ -412,7 +412,7 @@ export function NewRepairPage() {
                 label="Discount (₹)"
                 type="number"
                 min="0"
-                step="0.01"
+                step="any"
                 value={discountInput}
                 onChange={(e) => setDiscountInput(e.target.value)}
                 placeholder="0.00"

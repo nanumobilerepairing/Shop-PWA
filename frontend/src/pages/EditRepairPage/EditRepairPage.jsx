@@ -145,7 +145,7 @@ export function EditRepairPage() {
             label="Total Amount (₹)"
             type="number"
             min="0"
-            step="0.01"
+            step="any"
             value={totalAmountInput}
             onChange={(e) => setTotalAmountInput(e.target.value)}
             placeholder={servicesSubtotal ? String(servicesSubtotal) : "0.00"}
@@ -154,7 +154,7 @@ export function EditRepairPage() {
             label="Discount (₹)"
             type="number"
             min="0"
-            step="0.01"
+            step="any"
             value={discountInput}
             onChange={(e) => setDiscountInput(e.target.value)}
             placeholder="0.00"

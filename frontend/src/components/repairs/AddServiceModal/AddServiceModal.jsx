@@ -93,7 +93,7 @@ export function AddServiceModal({
           label="Default Price (₹, Optional)"
           type="number"
           min="0"
-          step="0.01"
+          step="any"
           value={defaultPrice}
           onChange={(e) => setDefaultPrice(e.target.value)}
           placeholder="e.g. 1500"

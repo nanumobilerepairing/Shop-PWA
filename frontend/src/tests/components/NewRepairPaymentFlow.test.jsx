@@ -38,6 +38,10 @@ describe("NewRepairPage Payment section order & discount calculation", () => {
     const discountInput = screen.getByLabelText("Discount (₹)");
     const paidInput = screen.getByLabelText("Paid Amount (₹)");
 
+    expect(totalInput).toHaveAttribute("step", "any");
+    expect(discountInput).toHaveAttribute("step", "any");
+    expect(paidInput).toHaveAttribute("step", "any");
+
     fireEvent.change(totalInput, { target: { value: "600" } });
     fireEvent.change(discountInput, { target: { value: "100" } });
     fireEvent.change(paidInput, { target: { value: "400" } });

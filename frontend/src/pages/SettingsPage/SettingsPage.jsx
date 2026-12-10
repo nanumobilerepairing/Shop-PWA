@@ -213,6 +213,7 @@ export function SettingsPage() {
             <Input
               type="number"
               min="0"
+              step="any"
               placeholder="Default price (₹, optional)"
               value={newCategory.default_price}
               onChange={(e) => setNewCategory((p) => ({ ...p, default_price: e.target.value }))}
