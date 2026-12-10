@@ -12,7 +12,9 @@ export function HeroSection() {
       <div className="nanu-hero__inner">
         <div className="nanu-hero__copy">
           <span className="nanu-hero__eyebrow">Lal Bangla, Kanpur • Mobile Repair Specialists</span>
-          <h1 className="nanu-hero__title">{SHOP_INFO.headline}</h1>
+          <h1 className="nanu-hero__title">
+            Fixing Phones, <span className="nanu-hero__title-line">Restoring Trust</span>
+          </h1>
           <p className="nanu-hero__subtitle">{SHOP_INFO.subheadline}</p>
 
           <div className="nanu-hero__ctas">

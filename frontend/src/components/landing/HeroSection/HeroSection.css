@@ -32,6 +32,10 @@
   color: var(--color-text);
 }
 
+.nanu-hero__title-line {
+  display: block;
+}
+
 .nanu-hero__subtitle {
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   color: var(--color-muted);
