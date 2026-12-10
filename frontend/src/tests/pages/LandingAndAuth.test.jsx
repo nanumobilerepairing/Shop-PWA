@@ -18,7 +18,7 @@ describe("Landing page & ProtectedRoute", () => {
       </ThemeProvider>
     );
 
-    expect(screen.getByText("Your Phone. Our Care.")).toBeInTheDocument();
+    expect(screen.getByText("Fixing Phones, Restoring Trust")).toBeInTheDocument();
     expect(screen.getAllByText(/98\/A, Charari, Lal Bangla/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/088080 90800/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/10:30 AM – 9:30 PM/).length).toBe(2);

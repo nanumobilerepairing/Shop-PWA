@@ -1,7 +1,7 @@
 export const SHOP_INFO = {
   name: "Nanu Mobile Repairing",
   tagline: "Repair. Manage. Simplify.",
-  headline: "Your Phone. Our Care.",
+  headline: "Fixing Phones, Restoring Trust",
   subheadline: "Professional mobile repairing with care, precision, and trust.",
   address: "98/A, Charari, Lal Bangla, J K Puri, Kanpur, Uttar Pradesh 208007",
   phone: "088080 90800",
