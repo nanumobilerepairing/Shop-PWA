@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateBalance } from "../../utils/calculateBalance";
+import { calculateBalance, computeRepairDiscount } from "../../utils/calculateBalance";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { generateUUID } from "../../utils/generateUUID";
 import { normalizePhone } from "../../utils/normalizePhone";
@@ -15,6 +15,28 @@ describe("Frontend utility helpers", () => {
     const overpaid = calculateBalance({ agreedAmount: 1000, totalReceipts: 1200 });
     expect(overpaid.balanceDue).toBe(-200);
     expect(overpaid.paymentStatus).toBe("overpaid");
+  });
+
+  it("computes repair subtotal and discount cleanly", () => {
+    const info = computeRepairDiscount({
+      estimated_amount: "4500.00",
+      agreed_amount: "4300.00",
+      services: [
+        { quantity: 1, unit_price: "4200.00" },
+        { quantity: 1, unit_price: "300.00" },
+      ],
+    });
+    expect(info.subtotal).toBe(4500);
+    expect(info.discount).toBe(200);
+    expect(info.finalTotal).toBe(4300);
+
+    const noDiscount = computeRepairDiscount({
+      estimated_amount: "1500.00",
+      agreed_amount: "1500.00",
+      services: [{ quantity: 1, unit_price: "1500.00" }],
+    });
+    expect(noDiscount.discount).toBe(0);
+    expect(noDiscount.finalTotal).toBe(1500);
   });
 
   it("formats Indian Rupee amounts", () => {

@@ -23,3 +23,21 @@ export function calculateBalance({ agreedAmount, estimatedAmount, totalReceipts 
     paymentStatus,
   };
 }
+
+export function computeRepairDiscount(repair) {
+  if (!repair) return { subtotal: 0, discount: 0, finalTotal: 0 };
+  const servicesSubtotal = (repair.services || []).reduce(
+    (sum, s) => sum + Number(s.quantity || 1) * Number(s.unit_price || 0),
+    0
+  );
+  const agreed = Number(repair.agreed_amount ?? repair.estimated_amount ?? 0);
+  const estimated = Number(repair.estimated_amount ?? 0);
+  const gross = servicesSubtotal > 0 ? servicesSubtotal : estimated > 0 ? estimated : agreed;
+  const discount = gross > agreed ? Math.round((gross - agreed) * 100) / 100 : 0;
+
+  return {
+    subtotal: Math.round(gross * 100) / 100,
+    discount,
+    finalTotal: Math.round(agreed * 100) / 100,
+  };
+}

@@ -1,13 +1,15 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Columns3, Download, Eye, Pencil } from "lucide-react";
+import { Columns3, Download, Eye, Pencil, Printer } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../hooks/useAuth";
 import { useDebounce } from "../../hooks/useDebounce";
 import { useRepairs } from "../../hooks/useRepairs";
+import { useRepairBillDownload } from "../../hooks/useRepairBillDownload";
 import { reportService } from "../../services/reportService";
 import { extractErrorMessage } from "../../services/apiClient";
 import { downloadFile } from "../../utils/downloadFile";
+import { computeRepairDiscount } from "../../utils/calculateBalance";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDate } from "../../utils/formatDate";
 import { RepairFilters } from "../../components/repairs/RepairFilters/RepairFilters";
@@ -31,6 +33,7 @@ export function AllRecordsPage() {
   });
   const [showColPicker, setShowColPicker] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const { downloadingBillId, downloadBill } = useRepairBillDownload();
 
   const filters = useMemo(
     () => ({
@@ -138,11 +141,17 @@ export function AllRecordsPage() {
     if (visibleCols.agreed) {
       cols.push({
         header: "Amount",
-        cell: ({ row }) => (
-          <span className="tabular-nums">
-            {formatCurrency(row.original.agreed_amount ?? row.original.estimated_amount ?? 0)}
-          </span>
-        ),
+        cell: ({ row }) => {
+          const discInfo = computeRepairDiscount(row.original);
+          return (
+            <div className="tabular-nums">
+              <span>{formatCurrency(discInfo.finalTotal)}</span>
+              {discInfo.discount > 0 && (
+                <div className="nanu-cell-sub">Disc: −{formatCurrency(discInfo.discount)}</div>
+              )}
+            </div>
+          );
+        },
       });
     }
     if (visibleCols.balance) {
@@ -167,11 +176,20 @@ export function AllRecordsPage() {
           <Button variant="secondary" size="sm" onClick={() => navigate(`/repairs/${row.original.id}/edit`)} icon={<Pencil size={14} />}>
             Edit
           </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            loading={downloadingBillId === row.original.id}
+            onClick={() => downloadBill(row.original)}
+            icon={<Printer size={14} />}
+          >
+            Print Bill
+          </Button>
         </div>
       ),
     });
     return cols;
-  }, [visibleCols, navigate]);
+  }, [visibleCols, navigate, downloadingBillId, downloadBill]);
 
   return (
     <div className="nanu-records-page">
@@ -258,6 +276,20 @@ export function AllRecordsPage() {
               <div className="nanu-mobile-repair-card__foot tabular-nums">
                 <StatusBadge type="payment" value={r.payment_status} />
                 <span>Due: <strong>{formatCurrency(r.balance_due)}</strong></span>
+              </div>
+              <div className="nanu-mobile-repair-card__actions" onClick={(e) => e.stopPropagation()}>
+                <Button variant="secondary" size="sm" onClick={() => navigate(`/repairs/${r.id}`)} icon={<Eye size={14} />}>
+                  View
+                </Button>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  loading={downloadingBillId === r.id}
+                  onClick={() => downloadBill(r)}
+                  icon={<Printer size={14} />}
+                >
+                  Print Bill
+                </Button>
               </div>
             </div>
           )}

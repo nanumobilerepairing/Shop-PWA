@@ -45,6 +45,10 @@ export const repairService = {
     return data;
   },
 
+  async exportBillPdf(id) {
+    return apiClient.get(`/repairs/${id}/bill/pdf`, { responseType: "blob" });
+  },
+
   async listServiceCategories(activeOnly = true) {
     const { data } = await apiClient.get("/services", { params: { active_only: activeOnly } });
     return data;

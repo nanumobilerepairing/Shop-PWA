@@ -3,7 +3,7 @@ from decimal import Decimal
 from typing import List, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user, require_authorized_staff
@@ -148,3 +148,17 @@ def get_repair_payments(
     current_user: StaffProfileResponse = Depends(require_authorized_staff),
 ) -> List[PaymentResponse]:
     return PaymentService(db).list_repair_payments(repair_id)
+
+
+@router.get("/{repair_id}/bill/pdf")
+def download_repair_bill_pdf(
+    repair_id: UUID,
+    db: Session = Depends(get_db),
+    _: StaffProfileResponse = Depends(get_current_user),
+) -> Response:
+    pdf_bytes, filename = RepairJobService(db).export_bill_pdf(repair_id)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )

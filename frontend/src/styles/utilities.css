@@ -137,6 +137,11 @@
   margin-top: 4px;
 }
 
+.nanu-mobile-repair-card__actions > .nanu-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
 .nanu-modal-form {
   display: flex;
   flex-direction: column;

@@ -292,3 +292,56 @@ def test_export_customers_pdf_with_month_year_filter(client, seeded_data):
     )
     assert filtered_pdf.status_code == 200
     assert filtered_pdf.content.startswith(b"%PDF")
+
+
+def test_download_repair_bill_pdf(client, seeded_data):
+    emp_headers = auth_header(seeded_data["employee_token"])
+    cust_resp = client.post(
+        "/api/v1/customers",
+        headers=emp_headers,
+        json={"full_name": "Rohit Sharma", "phone": "9812345678", "address": "Kanpur"},
+    )
+    assert cust_resp.status_code == 201
+    cust_id = cust_resp.json()["id"]
+
+    repair_resp = client.post(
+        "/api/v1/repairs",
+        headers=emp_headers,
+        json={
+            "customer_id": cust_id,
+            "device": {
+                "model_id": str(seeded_data["vivo_v40"].id),
+                "imei_1": "356938035643809",
+                "colour": "Titanium Blue",
+            },
+            "estimated_amount": "2500.00",
+            "agreed_amount": "2500.00",
+            "advance_payment": {
+                "amount": "1000.00",
+                "payment_method": "upi",
+                "idempotency_key": "bill-pdf-test-adv-1",
+            },
+            "services": [
+                {
+                    "category_id": str(seeded_data["cat_display"].id),
+                    "description": "Display replacement",
+                    "quantity": 1,
+                    "unit_price": "2500.00",
+                }
+            ],
+        },
+    )
+    assert repair_resp.status_code == 201
+    repair_id = repair_resp.json()["id"]
+
+    bill_resp = client.get(f"/api/v1/repairs/{repair_id}/bill/pdf", headers=emp_headers)
+    assert bill_resp.status_code == 200
+    assert bill_resp.headers["content-type"].startswith("application/pdf")
+    assert "Nanu_Bill_" in bill_resp.headers.get("content-disposition", "")
+    assert bill_resp.content.startswith(b"%PDF")
+
+    missing_resp = client.get(
+        "/api/v1/repairs/00000000-0000-0000-0000-000000000099/bill/pdf",
+        headers=emp_headers,
+    )
+    assert missing_resp.status_code == 404

@@ -122,3 +122,16 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (max-width: 640px) {
+  .nanu-repair-success__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nanu-repair-success__actions > a,
+  .nanu-repair-success__actions .nanu-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

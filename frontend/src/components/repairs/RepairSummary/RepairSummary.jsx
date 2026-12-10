@@ -7,6 +7,8 @@ import "./RepairSummary.css";
 export function RepairSummary({
   estimatedAmount,
   agreedAmount,
+  discountAmount = 0,
+  servicesSubtotal = 0,
   advanceAmount,
   customerName,
   deviceLabel,
@@ -20,6 +22,11 @@ export function RepairSummary({
     estimatedAmount,
     advanceAmount,
   });
+  const numericDiscount = Math.max(0, Number(discountAmount || 0));
+  const displaySubtotal =
+    Number(servicesSubtotal || 0) > 0
+      ? Number(servicesSubtotal)
+      : Math.round((fin.targetAmount + numericDiscount) * 100) / 100;
 
   return (
     <aside className="nanu-repair-summary card">
@@ -44,6 +51,18 @@ export function RepairSummary({
       </div>
 
       <div className="nanu-repair-summary__rows tabular-nums">
+        {numericDiscount > 0 && (
+          <>
+            <div className="nanu-summary-row">
+              <span>Services Subtotal</span>
+              <strong>{formatCurrency(displaySubtotal)}</strong>
+            </div>
+            <div className="nanu-summary-row">
+              <span>Discount</span>
+              <strong className="is-success">− {formatCurrency(numericDiscount)}</strong>
+            </div>
+          </>
+        )}
         <div className="nanu-summary-row">
           <span>Total Amount</span>
           <strong>{formatCurrency(fin.targetAmount)}</strong>

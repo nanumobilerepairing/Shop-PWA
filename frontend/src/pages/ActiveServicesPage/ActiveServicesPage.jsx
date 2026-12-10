@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, Eye, IndianRupee, Plus, RefreshCw } from "lucide-react";
+import { CheckCircle2, Eye, IndianRupee, Plus, Printer, RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../hooks/useAuth";
 import { useDebounce } from "../../hooks/useDebounce";
+import { useRepairBillDownload } from "../../hooks/useRepairBillDownload";
 import { useRepairs } from "../../hooks/useRepairs";
 import { repairService } from "../../services/repairService";
 import { paymentService } from "../../services/paymentService";
@@ -41,6 +42,7 @@ export function ActiveServicesPage() {
   const queryClient = useQueryClient();
   const { role } = useAuth();
   const isAuthorized = role === "owner" || role === "employee";
+  const { downloadingBillId, downloadBill } = useRepairBillDownload();
 
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const debouncedSearch = useDebounce(filters.search, 300);
@@ -219,6 +221,15 @@ export function ActiveServicesPage() {
             <Button variant="ghost" size="sm" onClick={() => navigate(`/repairs/${r.id}`)} icon={<Eye size={15} />}>
               View
             </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              loading={downloadingBillId === r.id}
+              onClick={() => downloadBill(r)}
+              icon={<Printer size={14} />}
+            >
+              Print Bill
+            </Button>
             {(ALLOWED_STATUS_TRANSITIONS[r.status] || []).length > 0 && (
               <Button variant="secondary" size="sm" onClick={() => openStatusModal(r)} icon={<RefreshCw size={14} />}>
                 Status
@@ -308,6 +319,15 @@ export function ActiveServicesPage() {
                     Record Payment
                   </Button>
                 )}
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  loading={downloadingBillId === r.id}
+                  onClick={() => downloadBill(r)}
+                  icon={<Printer size={14} />}
+                >
+                  Print Bill
+                </Button>
               </div>
             </div>
           )}

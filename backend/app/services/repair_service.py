@@ -13,6 +13,7 @@ from app.models.payment import Payment
 from app.models.repair_job import RepairJob
 from app.models.repair_service import RepairService as RepairServiceModel
 from app.models.service_category import ServiceCategory
+from app.models.shop_settings import ShopSettings
 from app.models.status_history import RepairStatusHistory
 from app.repositories.catalogue_repository import CatalogueRepository
 from app.repositories.customer_repository import CustomerRepository
@@ -30,8 +31,9 @@ from app.schemas.repair import (
 )
 from app.services.audit_service import AuditService
 from app.utils.currency import compute_repair_financials, to_money
-from app.utils.datetime_utils import utc_now
+from app.utils.datetime_utils import format_ist, to_ist, utc_now
 from app.utils.imei_validator import mask_imei
+from app.utils.pdf_generator import generate_repair_bill_pdf
 from app.utils.reference_generator import generate_repair_reference
 
 ALLOWED_STATUS_TRANSITIONS: Dict[str, Set[str]] = {
@@ -481,3 +483,85 @@ class RepairJobService:
         self.db.commit()
         restored = self.repo.get_by_id(repair.id)
         return self._to_response(restored)
+
+    def export_bill_pdf(self, repair_id: UUID) -> Tuple[bytes, str]:
+        """Generate a printable customer bill PDF and suggested filename for a repair job."""
+        repair = self.repo.get_by_id(repair_id)
+        if not repair or repair.deleted_at is not None:
+            raise NotFoundError("Repair job not found")
+
+        settings = self.db.execute(select(ShopSettings)).scalar_one_or_none()
+        shop_name = (settings.shop_name if settings and settings.shop_name else "Nanu Mobile Repairing")
+        shop_address = (
+            settings.address
+            if settings and settings.address
+            else "98/A, Charari, Lal Bangla, J K Puri, Kanpur, Uttar Pradesh 208007"
+        )
+        shop_phone = settings.phone if settings and settings.phone else "088080 90800"
+        shop_email = settings.email if settings and settings.email else "nanumobilerepairing@gmail.com"
+        shop_instagram = "@nanu_mobile_repairing"
+
+        device = repair.device
+        model = device.model if device else None
+        brand = model.brand if model else None
+        customer = repair.customer
+
+        txs = [(p.transaction_type, p.amount) for p in repair.payments]
+        fin = compute_repair_financials(repair.agreed_amount, repair.estimated_amount, txs)
+
+        def _fmt_bill_dt(dt: Optional[datetime]) -> str:
+            ist_dt = to_ist(dt)
+            if ist_dt is None:
+                return ""
+            return ist_dt.strftime("%d %b %Y, %I:%M %p IST")
+
+        services_payload = [
+            {
+                "name": s.category.service_name if s.category else (s.description or "Repair Service"),
+                "description": s.description,
+                "quantity": s.quantity,
+                "unit_price": to_money(s.unit_price),
+            }
+            for s in repair.services
+        ]
+
+        payments_payload = [
+            {
+                "date": _fmt_bill_dt(p.paid_at).replace(" IST", ""),
+                "payment_method": p.payment_method,
+                "transaction_type": p.transaction_type,
+                "amount": to_money(p.amount),
+            }
+            for p in sorted(repair.payments, key=lambda item: item.paid_at or repair.received_at)
+        ]
+
+        pdf_bytes = generate_repair_bill_pdf(
+            shop_name=shop_name,
+            shop_address=shop_address,
+            shop_phone=shop_phone,
+            shop_email=shop_email,
+            shop_instagram=shop_instagram,
+            repair_reference=repair.repair_reference,
+            received_at=_fmt_bill_dt(repair.received_at),
+            completed_at=_fmt_bill_dt(repair.completed_at) if repair.completed_at else None,
+            repair_status=repair.status,
+            customer_name=customer.full_name if customer else "",
+            customer_phone=customer.phone if customer else "",
+            customer_alternate_phone=customer.alternate_phone if customer else None,
+            customer_address=customer.address if customer else None,
+            brand_name=brand.brand_name if brand else None,
+            model_name=model.model_name if model else None,
+            imei_1=device.imei_1 if device else None,
+            device_colour=device.colour if device else None,
+            services=services_payload,
+            estimated_amount=repair.estimated_amount,
+            total_amount=fin["target_amount"],
+            net_paid=fin["net_paid"],
+            total_refunds=fin["total_refunds"],
+            balance_due=fin["balance_due"],
+            payment_status=fin["payment_status"],
+            payments=payments_payload,
+            generated_at=format_ist(utc_now()),
+        )
+        safe_ref = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in repair.repair_reference)
+        return pdf_bytes, f"Nanu_Bill_{safe_ref}.pdf"

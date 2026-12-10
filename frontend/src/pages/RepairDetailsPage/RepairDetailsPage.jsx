@@ -5,12 +5,14 @@ import {
   ArrowLeft,
   IndianRupee,
   Pencil,
+  Printer,
   RefreshCw,
   RotateCcw,
   Trash2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../hooks/useAuth";
+import { useRepairBillDownload } from "../../hooks/useRepairBillDownload";
 import { useRepairDetail } from "../../hooks/useRepairs";
 import { repairService } from "../../services/repairService";
 import { paymentService } from "../../services/paymentService";
@@ -18,6 +20,7 @@ import { extractErrorMessage } from "../../services/apiClient";
 import { ALLOWED_STATUS_TRANSITIONS, REPAIR_STATUS_META } from "../../utils/constants";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatDate } from "../../utils/formatDate";
+import { computeRepairDiscount } from "../../utils/calculateBalance";
 import { generateUUID } from "../../utils/generateUUID";
 import { Button } from "../../components/common/Button/Button";
 import { StatusBadge } from "../../components/common/StatusBadge/StatusBadge";
@@ -36,6 +39,7 @@ export function RepairDetailsPage() {
   const queryClient = useQueryClient();
   const { role } = useAuth();
   const isAuthorized = role === "owner" || role === "employee";
+  const { downloadingBillId, downloadBill } = useRepairBillDownload();
 
   const { data: repair, isLoading, error } = useRepairDetail(id);
   const { data: history = [] } = useQuery({
@@ -237,6 +241,14 @@ export function RepairDetailsPage() {
         </div>
 
         <div className="page-actions">
+          <Button
+            variant="secondary"
+            loading={downloadingBillId === repair.id}
+            onClick={() => downloadBill(repair)}
+            icon={<Printer size={15} />}
+          >
+            Print Bill
+          </Button>
           {allowedTransitions.length > 0 && (
             <Button variant="secondary" onClick={handleOpenStatus} icon={<RefreshCw size={15} />}>
               Change Status
@@ -326,6 +338,19 @@ export function RepairDetailsPage() {
               </span>
             </div>
           ))}
+          {(() => {
+            const discInfo = computeRepairDiscount(repair);
+            if (discInfo.discount <= 0) return null;
+            return (
+              <div className="nanu-services-breakdown__row tabular-nums">
+                <div>
+                  <strong>Discount Applied</strong>
+                  <span className="nanu-cell-sub"> (Subtotal: {formatCurrency(discInfo.subtotal)})</span>
+                </div>
+                <strong className="is-success">− {formatCurrency(discInfo.discount)}</strong>
+              </div>
+            );
+          })()}
         </div>
       </div>
 
