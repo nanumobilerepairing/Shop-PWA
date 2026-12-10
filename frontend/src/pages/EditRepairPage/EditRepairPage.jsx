@@ -7,6 +7,7 @@ import { useRepairDetail } from "../../hooks/useRepairs";
 import { repairService } from "../../services/repairService";
 import { extractErrorMessage } from "../../services/apiClient";
 import { computeRepairDiscount } from "../../utils/calculateBalance";
+import { formatCurrency } from "../../utils/formatCurrency";
 import { ServiceSelector } from "../../components/repairs/ServiceSelector/ServiceSelector";
 import { Input } from "../../components/common/Input/Input";
 import { Button } from "../../components/common/Button/Button";
@@ -19,9 +20,8 @@ export function EditRepairPage() {
   const queryClient = useQueryClient();
   const { data: repair, isLoading, error } = useRepairDetail(id);
 
-  const [agreedAmount, setAgreedAmount] = useState("");
+  const [totalAmountInput, setTotalAmountInput] = useState("");
   const [discountInput, setDiscountInput] = useState("");
-  const [manualGrossTotal, setManualGrossTotal] = useState(null);
   const [services, setServices] = useState([]);
   const [initialized, setInitialized] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -34,9 +34,8 @@ export function EditRepairPage() {
   useEffect(() => {
     if (repair && !initialized) {
       const fin = computeRepairDiscount(repair);
-      setAgreedAmount(String(fin.finalTotal));
+      setTotalAmountInput(String(fin.subtotal));
       setDiscountInput(fin.discount > 0 ? String(fin.discount) : "");
-      setManualGrossTotal(fin.subtotal > 0 ? fin.subtotal : null);
       setServices(
         (repair.services || []).map((s) => ({
           category_id: String(s.category_id),
@@ -56,44 +55,14 @@ export function EditRepairPage() {
       0
     );
     if (nextSub > 0) {
-      const numericDiscount = Math.max(0, Number(discountInput || 0));
-      setAgreedAmount(String(Math.max(0, Math.round((nextSub - numericDiscount) * 100) / 100)));
+      setTotalAmountInput(String(Math.round(nextSub * 100) / 100));
     }
   };
 
-  const handleDiscountChange = (val) => {
-    setDiscountInput(val);
-    const numericDiscount = Math.max(0, Number(val || 0));
-    const base =
-      servicesSubtotal > 0
-        ? servicesSubtotal
-        : manualGrossTotal !== null
-        ? manualGrossTotal
-        : agreedAmount !== ""
-        ? Number(agreedAmount)
-        : 0;
-    if (servicesSubtotal === 0 && manualGrossTotal === null && agreedAmount !== "") {
-      setManualGrossTotal(base);
-    }
-    if (base > 0) {
-      setAgreedAmount(String(Math.max(0, Math.round((base - numericDiscount) * 100) / 100)));
-    }
-  };
-
-  const handleTotalChange = (val) => {
-    setAgreedAmount(val);
-    if (servicesSubtotal > 0) {
-      if (val !== "" && Number(val) < servicesSubtotal) {
-        const implied = Math.round((servicesSubtotal - Number(val)) * 100) / 100;
-        setDiscountInput(implied > 0 ? String(implied) : "");
-      } else {
-        setDiscountInput("");
-      }
-    } else {
-      setManualGrossTotal(val !== "" ? Number(val) : null);
-      setDiscountInput("");
-    }
-  };
+  const numericGross =
+    totalAmountInput !== "" ? Math.max(0, Math.round(Number(totalAmountInput) * 100) / 100) : servicesSubtotal;
+  const numericDiscount = Math.max(0, Number(discountInput || 0));
+  const netPayableAmount = Math.max(0, Math.round((numericGross - numericDiscount) * 100) / 100);
 
   if (isLoading || !initialized) {
     return (
@@ -122,27 +91,14 @@ export function EditRepairPage() {
 
     setSaving(true);
     try {
-      const numericTotal = agreedAmount !== "" ? Math.max(0, Number(agreedAmount)) : null;
-      const numericDiscount = Math.max(0, Number(discountInput || 0));
-      const grossEstimate =
-        servicesSubtotal > 0
-          ? servicesSubtotal
-          : manualGrossTotal !== null
-          ? manualGrossTotal
-          : numericTotal !== null
-          ? numericTotal + numericDiscount
-          : null;
-      if (grossEstimate !== null && numericDiscount > grossEstimate) {
+      if (numericDiscount > numericGross) {
         toast.error("Discount cannot exceed total amount.");
         setSaving(false);
         return;
       }
       await repairService.update(repair.id, {
-        estimated_amount:
-          grossEstimate !== null && numericTotal !== null
-            ? Math.max(numericTotal, Math.round(grossEstimate * 100) / 100)
-            : numericTotal,
-        agreed_amount: numericTotal,
+        estimated_amount: numericGross,
+        agreed_amount: netPayableAmount,
         services: validServices.map((s) => ({
           category_id: Number(s.category_id),
           description: s.description.trim() || null,
@@ -186,22 +142,31 @@ export function EditRepairPage() {
 
         <div className="grid-2">
           <Input
+            label="Total Amount (₹)"
+            type="number"
+            min="0"
+            step="0.01"
+            value={totalAmountInput}
+            onChange={(e) => setTotalAmountInput(e.target.value)}
+            placeholder={servicesSubtotal ? String(servicesSubtotal) : "0.00"}
+          />
+          <Input
             label="Discount (₹)"
             type="number"
             min="0"
             step="0.01"
             value={discountInput}
-            onChange={(e) => handleDiscountChange(e.target.value)}
+            onChange={(e) => setDiscountInput(e.target.value)}
             placeholder="0.00"
           />
-          <Input
-            label="Total Amount (₹)"
-            type="number"
-            min="0"
-            step="0.01"
-            value={agreedAmount}
-            onChange={(e) => handleTotalChange(e.target.value)}
-          />
+        </div>
+
+        <div className="nanu-field">
+          <label className="field-label">Net Payable Amount</label>
+          <div className="nanu-balance-readonly tabular-nums">
+            <span>Payable Total after Discount</span>
+            <strong>{formatCurrency(netPayableAmount)}</strong>
+          </div>
         </div>
       </div>
     </form>

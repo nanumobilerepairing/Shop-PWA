@@ -55,7 +55,6 @@ export function NewRepairPage() {
   const [deviceFields, setDeviceFields] = useState(EMPTY_DEVICE);
   const [services, setServices] = useState([{ category_id: "", description: "", quantity: 1, unit_price: "0" }]);
   const [discountInput, setDiscountInput] = useState("");
-  const [manualGrossTotal, setManualGrossTotal] = useState(null);
   const [totalAmountInput, setTotalAmountInput] = useState("");
   const [totalManuallyEdited, setTotalManuallyEdited] = useState(false);
   const [paymentFields, setPaymentFields] = useState(EMPTY_PAYMENT);
@@ -105,73 +104,31 @@ export function NewRepairPage() {
     [services]
   );
 
-  // Sync Total Amount automatically from services subtotal minus discount unless user typed a custom total
+  // Sync Gross Total Amount automatically from services subtotal unless user manually edited it
   useEffect(() => {
     if (!totalManuallyEdited) {
-      if (servicesSubtotal > 0) {
-        const net = Math.max(0, Math.round((servicesSubtotal - Number(discountInput || 0)) * 100) / 100);
-        setTotalAmountInput(String(net));
-      } else {
-        setTotalAmountInput("");
-      }
+      setTotalAmountInput(servicesSubtotal > 0 ? String(servicesSubtotal) : "");
     }
-  }, [servicesSubtotal, discountInput, totalManuallyEdited]);
+  }, [servicesSubtotal, totalManuallyEdited]);
 
-  const handleDiscountChange = (val) => {
-    setDiscountInput(val);
-    const numericDiscount = Math.max(0, Number(val || 0));
-    if (servicesSubtotal > 0) {
-      setTotalManuallyEdited(false);
-      const net = Math.max(0, Math.round((servicesSubtotal - numericDiscount) * 100) / 100);
-      setTotalAmountInput(String(net));
-      return;
-    }
-    const base =
-      manualGrossTotal !== null
-        ? manualGrossTotal
-        : totalAmountInput !== ""
-        ? Number(totalAmountInput)
-        : 0;
-    if (manualGrossTotal === null && totalAmountInput !== "") {
-      setManualGrossTotal(base);
-    }
-    if (base > 0) {
-      setTotalManuallyEdited(true);
-      const net = Math.max(0, Math.round((base - numericDiscount) * 100) / 100);
-      setTotalAmountInput(String(net));
-    }
-  };
+  const grossSubtotal = useMemo(() => {
+    if (totalAmountInput !== "") return Math.max(0, Math.round(Number(totalAmountInput) * 100) / 100);
+    return Math.round(servicesSubtotal * 100) / 100;
+  }, [totalAmountInput, servicesSubtotal]);
 
-  const handleTotalChange = (val) => {
-    setTotalManuallyEdited(true);
-    setTotalAmountInput(val);
-    if (servicesSubtotal > 0) {
-      if (val !== "" && Number(val) < servicesSubtotal) {
-        const implied = Math.round((servicesSubtotal - Number(val)) * 100) / 100;
-        setDiscountInput(implied > 0 ? String(implied) : "");
-      } else {
-        setDiscountInput("");
-      }
-    } else {
-      setManualGrossTotal(val !== "" ? Number(val) : null);
-      setDiscountInput("");
-    }
-  };
+  const numericDiscount = Math.max(0, Number(discountInput || 0));
+  const netPayableAmount = useMemo(
+    () => Math.max(0, Math.round((grossSubtotal - numericDiscount) * 100) / 100),
+    [grossSubtotal, numericDiscount]
+  );
 
-  const effectiveTotal = totalAmountInput !== "" ? totalAmountInput : String(Math.max(0, servicesSubtotal - Number(discountInput || 0)));
-  const grossSubtotal =
-    servicesSubtotal > 0
-      ? servicesSubtotal
-      : manualGrossTotal !== null
-      ? manualGrossTotal
-      : Number(effectiveTotal || 0) + Math.max(0, Number(discountInput || 0));
   const balanceInfo = useMemo(
     () =>
       calculateBalance({
-        agreedAmount: effectiveTotal,
+        agreedAmount: netPayableAmount,
         advanceAmount: paymentFields.amount,
       }),
-    [effectiveTotal, paymentFields.amount]
+    [netPayableAmount, paymentFields.amount]
   );
 
   const validateForm = () => {
@@ -221,7 +178,6 @@ export function NewRepairPage() {
     setSelectedDevice(null);
     setDeviceFields(EMPTY_DEVICE);
     setDiscountInput("");
-    setManualGrossTotal(null);
     setTotalAmountInput("");
     setTotalManuallyEdited(false);
     setPaymentFields(EMPTY_PAYMENT);
@@ -253,7 +209,6 @@ export function NewRepairPage() {
 
     setSubmitting(true);
     try {
-      const numericTotal = effectiveTotal !== "" ? Number(effectiveTotal) : 0;
       const payload = {
         customer_id: selectedCustomer ? selectedCustomer.id : undefined,
         customer: selectedCustomer
@@ -273,8 +228,8 @@ export function NewRepairPage() {
               imei_2: deviceFields.imei_2.trim() || null,
               colour: deviceFields.colour.trim() || null,
             },
-        estimated_amount: Math.max(numericTotal, Math.round(grossSubtotal * 100) / 100),
-        agreed_amount: numericTotal,
+        estimated_amount: grossSubtotal,
+        agreed_amount: netPayableAmount,
         services: services
           .filter((s) => s.category_id)
           .map((s) => ({
@@ -441,34 +396,35 @@ export function NewRepairPage() {
 
             <div className="grid-2">
               <Input
-                label="Discount (₹)"
-                type="number"
-                min="0"
-                step="0.01"
-                value={discountInput}
-                onChange={(e) => handleDiscountChange(e.target.value)}
-                placeholder="0.00"
-                error={errors.discount}
-              />
-
-              <Input
                 label="Total Amount (₹)"
                 type="number"
                 min="0"
                 step="0.01"
                 value={totalAmountInput}
-                onChange={(e) => handleTotalChange(e.target.value)}
+                onChange={(e) => {
+                  setTotalManuallyEdited(true);
+                  setTotalAmountInput(e.target.value);
+                }}
                 placeholder={servicesSubtotal ? String(servicesSubtotal) : "0.00"}
+              />
+
+              <Input
+                label="Discount (₹)"
+                type="number"
+                min="0"
+                step="0.01"
+                value={discountInput}
+                onChange={(e) => setDiscountInput(e.target.value)}
+                placeholder="0.00"
+                error={errors.discount}
               />
             </div>
 
             <div className="nanu-field">
-              <label className="field-label">Auto-Calculated Balance</label>
+              <label className="field-label">Net Payable Amount</label>
               <div className="nanu-balance-readonly tabular-nums">
-                <span>{balanceInfo.balanceDue < 0 ? "Refund Due" : "Balance Due"}</span>
-                <strong className={balanceInfo.balanceDue > 0 ? "is-danger" : "is-success"}>
-                  {formatCurrency(Math.abs(balanceInfo.balanceDue))}
-                </strong>
+                <span>Payable Total after Discount</span>
+                <strong>{formatCurrency(netPayableAmount)}</strong>
               </div>
             </div>
 
@@ -476,6 +432,17 @@ export function NewRepairPage() {
               isInlineAdvance
               values={paymentFields}
               onChangeField={(field, val) => setPaymentFields((p) => ({ ...p, [field]: val }))}
+              balanceSlot={
+                <div className="nanu-field">
+                  <label className="field-label">Balance Due</label>
+                  <div className="nanu-balance-readonly tabular-nums">
+                    <span>{balanceInfo.balanceDue < 0 ? "Refund Due" : "Remaining Balance"}</span>
+                    <strong className={balanceInfo.balanceDue > 0 ? "is-danger" : "is-success"}>
+                      {formatCurrency(Math.abs(balanceInfo.balanceDue))}
+                    </strong>
+                  </div>
+                </div>
+              }
               errors={{ amount: errors.paid_amount }}
             />
           </section>
@@ -484,9 +451,9 @@ export function NewRepairPage() {
         <div className="nanu-new-repair__aside">
           <RepairSummary
             estimatedAmount={grossSubtotal}
-            agreedAmount={effectiveTotal}
-            discountAmount={discountInput}
-            servicesSubtotal={servicesSubtotal}
+            agreedAmount={netPayableAmount}
+            discountAmount={numericDiscount}
+            servicesSubtotal={grossSubtotal}
             advanceAmount={paymentFields.amount}
             customerName={selectedCustomer?.full_name || customerFields.full_name}
             deviceLabel={

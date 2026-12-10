@@ -51,22 +51,27 @@ export function RepairSummary({
       </div>
 
       <div className="nanu-repair-summary__rows tabular-nums">
-        {numericDiscount > 0 && (
+        {numericDiscount > 0 ? (
           <>
             <div className="nanu-summary-row">
-              <span>Services Subtotal</span>
+              <span>Total Amount</span>
               <strong>{formatCurrency(displaySubtotal)}</strong>
             </div>
             <div className="nanu-summary-row">
               <span>Discount</span>
               <strong className="is-success">− {formatCurrency(numericDiscount)}</strong>
             </div>
+            <div className="nanu-summary-row">
+              <span>Net Payable Amount</span>
+              <strong>{formatCurrency(fin.targetAmount)}</strong>
+            </div>
           </>
+        ) : (
+          <div className="nanu-summary-row">
+            <span>Net Payable Amount</span>
+            <strong>{formatCurrency(fin.targetAmount)}</strong>
+          </div>
         )}
-        <div className="nanu-summary-row">
-          <span>Total Amount</span>
-          <strong>{formatCurrency(fin.targetAmount)}</strong>
-        </div>
         <div className="nanu-summary-row">
           <span>Paid Amount</span>
           <strong className="is-success">{formatCurrency(fin.netPaid)}</strong>
