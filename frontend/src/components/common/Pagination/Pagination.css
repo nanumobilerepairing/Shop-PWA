@@ -1,0 +1,20 @@
+.nanu-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.nanu-pagination__info,
+.nanu-pagination__page {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.nanu-pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

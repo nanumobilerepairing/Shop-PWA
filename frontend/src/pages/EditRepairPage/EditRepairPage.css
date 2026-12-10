@@ -1,0 +1,17 @@
+.nanu-edit-repair {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nanu-edit-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nanu-edit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

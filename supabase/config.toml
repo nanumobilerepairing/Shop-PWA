@@ -1,0 +1,7 @@
+project_id = "nanu-mobile-repairing"
+
+[auth]
+enable_signup = false
+
+[storage]
+enabled = true

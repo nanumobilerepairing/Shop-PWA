@@ -1,0 +1,31 @@
+.nanu-confirm-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.nanu-confirm-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nanu-confirm-icon--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.nanu-confirm-icon--primary {
+  background: var(--color-primary-soft);
+  color: var(--color-accent);
+}
+
+.nanu-confirm-text {
+  font-size: 0.94rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}

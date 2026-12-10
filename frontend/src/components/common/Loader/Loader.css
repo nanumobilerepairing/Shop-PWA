@@ -1,0 +1,44 @@
+.nanu-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+}
+
+.nanu-loader--full {
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+.nanu-loader__ring-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nanu-loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  animation: nanu-spin 0.9s linear infinite;
+}
+
+.nanu-loader__logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.nanu-loader__text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}

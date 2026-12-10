@@ -1,0 +1,106 @@
+.nanu-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nanu-filters__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.nanu-filters__sort {
+  min-width: 210px;
+}
+
+.nanu-filters__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 10px;
+}
+
+.nanu-filters__indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.nanu-date-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: text;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nanu-date-field:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.nanu-date-field__tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  background: var(--color-surface-subtle);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.nanu-date-field__control {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nanu-date-field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.nanu-date-field__mobile-hint {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  pointer-events: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .nanu-date-field__mobile-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  .nanu-filters__sort {
+    width: 100%;
+    min-width: 0;
+  }
+  .nanu-filters__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

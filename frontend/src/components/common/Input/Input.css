@@ -1,0 +1,84 @@
+.nanu-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.nanu-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nanu-input-wrap:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.nanu-input-wrap--error {
+  border-color: var(--color-danger);
+}
+
+.nanu-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.nanu-input--has-left {
+  padding-left: 8px;
+}
+
+.nanu-input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.8;
+}
+
+.nanu-textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.nanu-input-left {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 12px;
+  color: var(--color-muted);
+}
+
+.nanu-input-right {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 10px;
+}
+
+.nanu-input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.nanu-date-mobile-hint {
+  display: none;
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  pointer-events: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .nanu-date-mobile-hint {
+    display: block;
+  }
+}

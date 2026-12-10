@@ -1,0 +1,31 @@
+.nanu-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nanu-chart-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nanu-chart-card__sub {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.nanu-chart-card__body {
+  width: 100%;
+  min-height: 240px;
+}
+
+.nanu-chart-card__empty {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}

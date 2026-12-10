@@ -1,0 +1,10 @@
+.nanu-public-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+}
+
+.nanu-public-layout__main {
+  flex: 1;
+}

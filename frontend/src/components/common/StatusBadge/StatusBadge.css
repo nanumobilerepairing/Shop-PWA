@@ -1,0 +1,58 @@
+.nanu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nanu-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.nanu-badge--info {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.nanu-badge--warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.nanu-badge--purple {
+  background: var(--color-purple-soft);
+  color: var(--color-purple);
+}
+
+.nanu-badge--orange {
+  background: rgba(234, 88, 12, 0.14);
+  color: #c2410c;
+}
+
+.nanu-badge--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.nanu-badge--teal {
+  background: var(--color-teal-soft);
+  color: var(--color-teal);
+}
+
+.nanu-badge--neutral {
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.nanu-badge--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}

@@ -1,0 +1,7 @@
+.nanu-landing-page {
+  width: 100%;
+}
+
+.nanu-landing-page section[id] {
+  scroll-margin-top: 84px;
+}

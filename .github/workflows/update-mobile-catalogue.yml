@@ -1,0 +1,33 @@
+name: Update Mobile Catalogue
+
+on:
+  schedule:
+    - cron: "30 21 * * 6"
+  workflow_dispatch:
+
+concurrency:
+  group: catalogue-update
+  cancel-in-progress: false
+
+jobs:
+  update-catalogue:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Update mobile catalogue from approved dataset
+        env:
+          DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+        run: |
+          if [ -f data/processed/supported_devices_clean.csv ]; then
+            python scripts/update_mobile_catalogue.py --csv data/processed/supported_devices_clean.csv --source-name weekly_catalogue_sync
+          else
+            echo "No approved processed CSV found; skipping import safely."
+          fi

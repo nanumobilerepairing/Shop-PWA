@@ -1,0 +1,22 @@
+.nanu-audit-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nanu-audit-action {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nanu-audit-json {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  word-break: break-word;
+}

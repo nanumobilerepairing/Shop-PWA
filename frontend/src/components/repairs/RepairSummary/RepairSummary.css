@@ -1,0 +1,77 @@
+.nanu-repair-summary {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(180deg, var(--color-cream), var(--color-surface) 45%);
+  border-color: var(--color-border-warm);
+}
+
+.nanu-repair-summary__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nanu-repair-summary__context {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+}
+
+.nanu-repair-summary__context > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nanu-summary-muted {
+  color: var(--color-muted);
+}
+
+.nanu-repair-summary__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nanu-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+
+.nanu-summary-row--balance {
+  font-size: 1.05rem;
+}
+
+.nanu-summary-divider {
+  height: 1px;
+  background: var(--color-border);
+}
+
+.is-success {
+  color: var(--color-success);
+}
+
+.is-danger {
+  color: var(--color-danger);
+}
+
+.is-purple {
+  color: var(--color-purple);
+}
+
+@media (max-width: 1023px) {
+  .nanu-repair-summary {
+    position: static;
+  }
+}

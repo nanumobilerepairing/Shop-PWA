@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "name": "google_supported_devices",
+      "description": "Google Play Supported Devices CSV (Android)",
+      "url": "https://storage.googleapis.com/play_public/supported_devices.csv",
+      "format": "csv",
+      "approved_for_import": false,
+      "notes": "Verify current licence and commercial reuse terms before production import (Section 9.4 & 31)."
+    },
+    {
+      "name": "apple_iphone_models",
+      "description": "Curated official Apple iPhone model identification list",
+      "url": "https://support.apple.com/en-in/108044",
+      "format": "curated",
+      "approved_for_import": true,
+      "notes": "Curated internal list."
+    },
+    {
+      "name": "curated_starter_indian_market",
+      "description": "Curated Indian market smartphone and keypad starter catalogue",
+      "url": null,
+      "format": "seed_script",
+      "approved_for_import": true,
+      "notes": "Seeded via scripts/seed_mobile_catalogue.py."
+    }
+  ]
+}

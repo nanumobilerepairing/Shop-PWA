@@ -1,0 +1,54 @@
+.nanu-payments-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nanu-method-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.nanu-method-strip__title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.nanu-payments-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nanu-payments-filters__selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+
+.nanu-payments-filters__selects .nanu-native-select,
+.nanu-payments-filters__selects .nanu-select-wrap {
+  min-width: 190px;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .nanu-payments-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nanu-payments-filters__selects {
+    width: 100%;
+    flex-direction: column;
+  }
+  .nanu-payments-filters__selects .nanu-select-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+}

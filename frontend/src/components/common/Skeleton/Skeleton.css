@@ -1,0 +1,10 @@
+.nanu-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-subtle) 25%,
+    var(--color-border) 50%,
+    var(--color-surface-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: nanu-skeleton-shimmer 1.5s infinite linear;
+}

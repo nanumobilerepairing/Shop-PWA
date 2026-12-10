@@ -1,0 +1,89 @@
+.nanu-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nanu-progress-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 10px;
+}
+
+.nanu-progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.nanu-progress-step.is-done {
+  background: var(--color-success-soft);
+  border-color: rgba(22, 163, 74, 0.3);
+  color: var(--color-success);
+}
+
+.nanu-progress-step.is-active {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.nanu-progress-step.is-warning {
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.nanu-progress-step.is-cancelled {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.nanu-history-log__title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.nanu-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nanu-history-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  border-left: 3px solid var(--color-primary);
+}
+
+.nanu-history-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+
+.nanu-history-item__head span {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.nanu-history-item__notes {
+  font-size: 0.83rem;
+  color: var(--color-muted);
+  margin-top: 4px;
+}

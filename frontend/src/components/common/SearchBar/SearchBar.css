@@ -1,0 +1,44 @@
+.nanu-searchbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  min-height: 44px;
+  padding: 0 12px;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nanu-searchbar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.nanu-searchbar__icon {
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.nanu-searchbar__input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.925rem;
+}
+
+.nanu-searchbar__clear {
+  border: none;
+  background: var(--color-surface-subtle);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+}

@@ -1,0 +1,185 @@
+.nanu-repair-details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nanu-details-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nanu-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.nanu-details-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.nanu-balance-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+}
+
+.nanu-balance-callout.is-due {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.nanu-balance-callout.is-overpaid {
+  background: var(--color-purple-soft);
+  color: var(--color-purple);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.nanu-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nanu-detail-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nanu-detail-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nanu-detail-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nanu-detail-rows > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.nanu-detail-rows span {
+  color: var(--color-muted);
+}
+
+.nanu-detail-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.nanu-detail-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.nanu-detail-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.nanu-services-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.nanu-services-breakdown__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-subtle);
+  font-size: 0.9rem;
+}
+
+.nanu-ledger-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.nanu-ledger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nanu-ledger-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+}
+
+.nanu-ledger-item__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.nanu-tx-tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.nanu-tx-tag--receipt {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.nanu-tx-tag--refund {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.nanu-ledger-item__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

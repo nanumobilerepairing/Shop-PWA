@@ -1,0 +1,53 @@
+.nanu-customers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nanu-customers-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nanu-customers-toolbar__search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.nanu-customers-toolbar__export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.nanu-customers-toolbar__select {
+  min-width: 145px;
+}
+
+@media (max-width: 768px) {
+  .nanu-customers-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nanu-customers-toolbar__search {
+    flex: none;
+    width: 100%;
+  }
+  .nanu-customers-toolbar__export {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .nanu-customers-toolbar__select {
+    min-width: 0;
+    width: 100%;
+  }
+  .nanu-customers-toolbar__export > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

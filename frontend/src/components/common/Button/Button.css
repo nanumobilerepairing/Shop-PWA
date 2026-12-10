@@ -1,0 +1,106 @@
+.nanu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.925rem;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nanu-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.nanu-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.nanu-btn--sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.nanu-btn--lg {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 1rem;
+}
+
+.nanu-btn--full {
+  width: 100%;
+}
+
+.nanu-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-black);
+  box-shadow: 0 2px 8px rgba(245, 184, 46, 0.28);
+}
+
+.nanu-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.nanu-btn--dark {
+  background: var(--color-black);
+  color: #ffffff;
+}
+
+.nanu-btn--dark:hover:not(:disabled) {
+  background: #232323;
+}
+
+.nanu-btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.nanu-btn--secondary:hover:not(:disabled) {
+  background: var(--color-surface-subtle);
+  border-color: var(--color-border-warm);
+}
+
+.nanu-btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.nanu-btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-subtle);
+}
+
+.nanu-btn--danger {
+  background: var(--color-danger);
+  color: #ffffff;
+}
+
+.nanu-btn--danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.nanu-btn__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nanu-btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: nanu-spin 0.7s linear infinite;
+}

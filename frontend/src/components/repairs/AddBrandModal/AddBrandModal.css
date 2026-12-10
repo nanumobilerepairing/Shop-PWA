@@ -1,0 +1,21 @@
+.nanu-add-brand-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nanu-add-brand-error {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nanu-add-brand-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}

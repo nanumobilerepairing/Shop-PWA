@@ -1,0 +1,50 @@
+.nanu-customer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nanu-customer-stat {
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.nanu-customer-devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.nanu-customer-device-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+}
+
+.nanu-customer-repairs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nanu-customer-repair-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+}
+
+.nanu-customer-repair-row__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+}

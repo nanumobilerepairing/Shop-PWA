@@ -1,0 +1,28 @@
+.nanu-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 20px;
+}
+
+.nanu-empty__visual {
+  margin-bottom: 14px;
+}
+
+.nanu-empty__title {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.nanu-empty__desc {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  max-width: 380px;
+  margin-top: 6px;
+}
+
+.nanu-empty__action {
+  margin-top: 16px;
+}

@@ -1,0 +1,14 @@
+.nanu-auth-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top right, var(--color-cream), var(--color-background) 60%);
+}
+
+.nanu-auth-layout__main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}

@@ -1,0 +1,49 @@
+.nanu-backup-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nanu-backup-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(135deg, var(--color-cream), var(--color-surface));
+  border-color: var(--color-border-warm);
+}
+
+.nanu-backup-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.nanu-backup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nanu-backup-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nanu-backup-item__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 639px) {
+  .nanu-backup-hero img {
+    display: none;
+  }
+}

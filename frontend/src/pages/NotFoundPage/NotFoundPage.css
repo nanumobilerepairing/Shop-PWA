@@ -1,0 +1,39 @@
+.nanu-notfound {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--color-background);
+}
+
+.nanu-notfound__card {
+  max-width: 460px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 24px;
+}
+
+.nanu-notfound__code {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  background: var(--color-primary-soft);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.nanu-notfound__title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.nanu-notfound__desc {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}

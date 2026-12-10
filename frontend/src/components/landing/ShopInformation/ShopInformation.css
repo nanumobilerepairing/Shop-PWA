@@ -1,0 +1,140 @@
+.nanu-brands,
+.nanu-about,
+.nanu-contact {
+  padding: 28px 20px;
+}
+
+.nanu-brands__inner,
+.nanu-about__inner,
+.nanu-contact__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nanu-brands__inner {
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--color-cream);
+  border-color: var(--color-border-warm);
+}
+
+.nanu-brands__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.nanu-brand-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.nanu-brand-pill--accent {
+  background: var(--color-primary);
+  color: var(--color-black);
+  border-color: transparent;
+}
+
+.nanu-about__inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 32px;
+  padding: 20px 0;
+}
+
+.nanu-about__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.nanu-about__text {
+  color: var(--color-muted);
+  margin-top: 12px;
+  font-size: 0.96rem;
+}
+
+.nanu-about__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.nanu-about__list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.nanu-about__list-item svg {
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+.nanu-contact {
+  padding-bottom: 56px;
+}
+
+.nanu-contact__card {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+}
+
+.nanu-contact__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.nanu-contact__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nanu-contact__row svg {
+  color: var(--color-accent);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.nanu-contact__row p {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.nanu-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.nanu-contact__mascot {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .nanu-about__inner,
+  .nanu-contact__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nanu-contact__mascot {
+    display: none;
+  }
+}

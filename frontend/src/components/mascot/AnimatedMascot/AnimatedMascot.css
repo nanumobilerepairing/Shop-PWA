@@ -1,0 +1,106 @@
+.nanu-hero-scene {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nanu-hero-scene__blob {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 45%, var(--color-primary-soft), rgba(255, 248, 235, 0.4) 68%, transparent 75%);
+  z-index: 0;
+}
+
+.nanu-hero-scene__lamp-glow {
+  position: absolute;
+  top: 26%;
+  right: 16%;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 184, 46, 0.42), transparent 70%);
+  filter: blur(12px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.nanu-hero-scene__art-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+}
+
+.nanu-hero-scene__image {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 34px rgba(13, 13, 13, 0.16));
+}
+
+.nanu-hero-scene__badge {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-warm);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.nanu-hero-scene__badge svg {
+  color: var(--color-accent);
+}
+
+.nanu-hero-scene__badge--top {
+  top: 8%;
+  left: 6%;
+}
+
+.nanu-hero-scene__badge--left {
+  bottom: 24%;
+  left: -2%;
+}
+
+.nanu-hero-scene__badge--bottom {
+  bottom: 6%;
+  right: 6%;
+}
+
+.nanu-hero-scene__badge--right {
+  top: 14%;
+  right: 0;
+}
+
+.nanu-hero-scene__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+@media (max-width: 639px) {
+  .nanu-hero-scene {
+    max-width: 340px;
+    padding: 12px 4px;
+  }
+  .nanu-hero-scene__badge {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+  .nanu-hero-scene__badge--left {
+    left: 0;
+  }
+}

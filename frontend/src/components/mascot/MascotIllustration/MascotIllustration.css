@@ -1,0 +1,26 @@
+.nanu-mascot {
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.nanu-mascot--xs {
+  height: 92px;
+  width: auto;
+}
+
+.nanu-mascot--sm {
+  height: 150px;
+  width: auto;
+}
+
+.nanu-mascot--md {
+  height: 240px;
+  width: auto;
+}
+
+.nanu-mascot--lg {
+  height: 360px;
+  width: auto;
+}

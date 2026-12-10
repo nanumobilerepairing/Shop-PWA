@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /repairs
+Disallow: /payments
+Disallow: /customers
+Disallow: /records
+Disallow: /reports
+Disallow: /recycle-bin
+Disallow: /audit-logs
+Disallow: /backups
+Disallow: /settings
